@@ -830,6 +830,10 @@ Notes:
     function setupAudioUpload() {
       const input = document.getElementById('audioFileInput');
       const audioEl = document.getElementById('realAudioElement');
+      // Tự động nhận diện file C211.mp3 đã gắn sẵn trong thẻ <audio>
+if (audioEl && audioEl.getAttribute('src')) {
+    hasRealAudio = true;
+}
 
       input.addEventListener('change', (e) => {
         const file = e.target.files[0];
